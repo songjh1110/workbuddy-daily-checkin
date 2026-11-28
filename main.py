@@ -62,7 +62,8 @@ def update_github_secret(value: str) -> str:
             req.add_header("Content-Type", "application/json")
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
-                return r.status, json.loads(r.read().decode("utf-8", "replace"))
+                text = r.read().decode("utf-8", "replace")
+                return r.status, (json.loads(text) if text.strip() else {})
         except urllib.error.HTTPError as e:
             return e.code, e.read().decode("utf-8", "replace")[:200]
 
